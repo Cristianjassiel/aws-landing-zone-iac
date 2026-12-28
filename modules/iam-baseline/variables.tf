@@ -4,7 +4,7 @@ variable "state_bucket_arn" {
 }
 
 variable "github_repo" {
-  type = string
+  type        = string
   description = "GitHub repository as OWNER@OWNER_ID/REPO@REPO_ID."
-  
+
 }

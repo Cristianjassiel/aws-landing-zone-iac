@@ -27,3 +27,14 @@ data "aws_iam_policy_document" "policy_gha_plan_state" {
     resources = ["${var.state_bucket_arn}/environments/*.tflock"]
   }
 }
+
+resource "aws_iam_role_policy" "gha_plan_state" {
+  name   = "policy_gha_plan_state"
+  role   = aws_iam_role.gha_plan.id
+  policy = data.aws_iam_policy_document.policy_gha_plan_state.json
+}
+
+resource "aws_iam_role_policy_attachment" "gha_plan" {
+  role       = aws_iam_role.gha_plan.name
+  policy_arn = "arn:aws:iam::aws:policy/SecurityAudit"
+}
